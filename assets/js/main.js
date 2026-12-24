@@ -30,7 +30,11 @@
     });
     menu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        const focusInside = menu.contains(document.activeElement);
+        closeMenu();
+        if (focusInside) menuButton.focus();
+      }
     });
   }
 
