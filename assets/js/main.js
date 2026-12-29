@@ -79,11 +79,7 @@
       card.hidden = !(categoryMatch && textMatch);
       return !card.hidden;
     });
-    if (projectSort?.value === "name") {
-      const grid = document.querySelector(".case-study-grid");
-      visible.sort((a,b) => a.querySelector("h3")?.textContent.localeCompare(b.querySelector("h3")?.textContent, "es"));
-      visible.forEach(card => grid?.append(card));
-    }
+    const grid = document.querySelector(".case-study-grid"); (projectSort?.value === "name" ? [...projectCases].sort((a,b) => a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent, "es")) : projectCases).forEach(card => grid?.append(card));
     projectFilters.forEach(button => {
       const selected = button.dataset.projectFilter === activeProjectFilter;
       button.setAttribute("aria-pressed", String(selected));
@@ -107,10 +103,11 @@
     applyProjectFilters();
   });
   document.querySelector("#shareProjects")?.addEventListener("click", async event => {
+    const button = event.currentTarget;
     try {
       await navigator.clipboard.writeText(location.href);
-      event.currentTarget.textContent = "Enlace copiado";
-    } catch { event.currentTarget.textContent = "Copia no disponible"; }
+      button.textContent = "Enlace copiado";
+    } catch { button.textContent = "Copia no disponible"; }
   });
   document.addEventListener("keydown", event => {
     if (event.key === "/" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) {
